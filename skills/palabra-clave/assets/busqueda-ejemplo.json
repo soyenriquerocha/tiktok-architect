@@ -1,0 +1,15 @@
+{
+  "palabra_clave": "pastel de boda",
+  "dicho": "Este pastel de boda se hundió. Te digo por qué.",
+  "pantalla": "¿Por qué se hunde un pastel de boda?",
+  "descripcion": "Por qué se hunde un pastel de boda y los dos cambios que hice para que llegue entero. #pasteldeboda #reposteria #pastelesguadalajara",
+  "perfil": {
+    "nombre_visible": "Horno de Luz · pasteles de boda GDL",
+    "bio": "Pasteles de boda y por encargo en Guadalajara. Te enseño lo que pasa detrás del horno.",
+    "listas": ["Pasteles de boda", "Precios y pedidos"]
+  },
+  "comparar": [
+    { "video": "pastel hundido", "ventana_dias": 14, "terminos": [ { "termino": "pastel de boda", "porcentaje": 22.5 }, { "termino": "por que se hunde un pastel", "porcentaje": 9.1 } ] },
+    { "video": "tres pisos", "ventana_dias": 14, "terminos": [ { "termino": "pastel de boda", "porcentaje": 14.0 } ] }
+  ]
+}

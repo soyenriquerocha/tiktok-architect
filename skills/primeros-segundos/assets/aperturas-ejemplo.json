@@ -1,0 +1,29 @@
+{
+  "palabra_clave": "pastel de boda",
+  "aperturas": [
+    {
+      "familia": "duda",
+      "visual": "Corto un pastel de boda y por dentro está hundido",
+      "texto": "¿Por qué se hunde un pastel de boda?",
+      "frase": "Este pastel de boda se hundió. Te digo por qué."
+    },
+    {
+      "familia": "urgencia",
+      "visual": "Calendario de diciembre con las fechas tachadas en rojo",
+      "texto": "Pastel de boda: pídelo con 6 semanas",
+      "frase": "¿Te casas en enero? Tu pastel de boda va hoy."
+    },
+    {
+      "familia": "directa",
+      "visual": "Pongo tres bases de pastel sobre la mesa, de menor a mayor",
+      "texto": "Pastel de boda en 3 pisos, paso a paso",
+      "frase": "Así armo un pastel de boda de tres pisos."
+    },
+    {
+      "familia": "emocional",
+      "visual": "La novia abre la caja y se tapa la boca",
+      "texto": "Su abuela hacía este pastel de boda",
+      "frase": "Me pidió el pastel de boda que hacía su abuela."
+    }
+  ]
+}

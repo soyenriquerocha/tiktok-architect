@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "tiktok-architect",
+  "displayName": "TikTok Architect",
+  "version": "1.0.0",
+  "description": "Te entrevista y arma en tu proyecto tu agente de TikTok: temas, el lote de la semana, aperturas y libretos con tu voz, palabra clave, revisión de normas y la lectura de tus números. Nada se publica, se contesta ni se paga sin tu «sí».",
+  "author": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "homepage": "https://github.com/soyenriquerocha/tiktok-architect",
+  "repository": "https://github.com/soyenriquerocha/tiktok-architect",
+  "license": "MIT",
+  "keywords": [
+    "tododeia",
+    "claude-code",
+    "agentes",
+    "tiktok"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "network": {
+    "hosts": [
+      "mcp.zernio.com"
+    ]
+  }
+}

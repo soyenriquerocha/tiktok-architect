@@ -1,0 +1,42 @@
+{
+  "nota": "Tarifas de TikTok Shop por país, por confirmar en tu Seller Center. TikTok no publica una página de tarifas legible para todos y hay calculadoras de terceros con cifras distintas por categoría. Cámbialas con --tarifas <tu-archivo.json> cuando veas las tuyas.",
+  "paises": {
+    "MX": {
+      "nombre": "México",
+      "moneda": "MXN",
+      "comision_pct": 6,
+      "comision_base": "venta neta (precio menos descuento)",
+      "cargo_por_articulo": 6,
+      "envio_programa_pct": 8,
+      "envio_programa_tope_por_articulo": 40,
+      "retencion_con_rfc": { "isr_pct": 2.5, "iva_pct": 8 },
+      "retencion_sin_rfc": { "isr_pct": 20, "iva_pct": 16 },
+      "fuente": "Guía independiente tiktokshopmexico.com.mx con datos al 2026-11-29; el 6 % y los $6 MXN por artículo coinciden con Ventiapp (2026-09-18)",
+      "fecha": "2026-11-29",
+      "confirmar_en": "https://seller-mx.tiktok.com/university"
+    },
+    "ES": {
+      "nombre": "España",
+      "moneda": "EUR",
+      "comision_pct": 9,
+      "comision_base": "venta neta más envío pagado por el cliente, menos reembolsos",
+      "cargo_por_articulo": 0,
+      "envio_programa_pct": 0,
+      "envio_programa_tope_por_articulo": 0,
+      "retencion_con_rfc": null,
+      "retencion_sin_rfc": null,
+      "fuente": "Nota de marketing4ecommerce sobre el alza en Europa vigente desde 2026-01-08 (aviso en la Seller University de España); 7 % en algunas subcategorías de electrónica y belleza",
+      "fecha": "2026-01-08",
+      "confirmar_en": "Seller University de TikTok Shop España"
+    }
+  },
+  "sin_shop": {
+    "CL": "Chile: sin TikTok Shop a noviembre de 2026.",
+    "CO": "Colombia: solo una beta limitada con vendedores elegidos, sin lanzamiento completo confirmado.",
+    "PE": "Perú: sin funciones oficiales de Shop.",
+    "AR": "Argentina: anunciado como «próximamente», sin lanzamiento confirmado.",
+    "EC": "Ecuador: anunciado como «próximamente», sin lanzamiento confirmado.",
+    "UY": "Uruguay: anunciado como «próximamente», sin lanzamiento confirmado.",
+    "PA": "Panamá: anunciado como «próximamente», sin lanzamiento confirmado."
+  }
+}

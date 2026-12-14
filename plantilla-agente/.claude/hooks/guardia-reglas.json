@@ -1,0 +1,226 @@
+{
+  "nombre": "guardia",
+  "descripcion": "Reglas de la guardia de TikTok Architect: primero las de TikTok (Zernio, conectores de TikTok, API oficial, anuncios, TikTok Shop, cookies, scraping, interacción falsa) y después las genéricas de la serie Architect, copiadas tal cual del molde al final de cada lista. Gana la primera que casa. Los patrones son regex de JavaScript (sin distinguir mayúsculas). bash mira el comando; mcp mira «nombre argumentos-en-JSON»; escritura mira «ruta\\ntexto»; web mira la URL que pide WebFetch.",
+  "variable_si": "ARQ_SI",
+  "bloquear_sin_variable": false,
+  "pedir_si": [
+    {
+      "id": "tt-consentimiento",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+\\s[\\s\\S]*\"(?:express_consent_given|content_preview_confirmed)\"\\s*:\\s*true",
+      "motivo": "Esto le confirma a TikTok que viste la vista previa y que das tu consentimiento expreso para publicar. Solo tú puedes decir que sí: revisa video, texto, privacidad, música y si es contenido de marca."
+    },
+    {
+      "id": "tt-zernio-escribe",
+      "tipo": "mcp",
+      "patron": "^mcp__(?:\\S*?[_-])?zernio(?:[_-]\\S*?)?__(?!(?:(?:list|get|search|validate|show|describe|count)_\\S*|(?:accounts|profiles|posts|comments|messages|mentions|analytics|media|docs|webhooks)_(?:list|get|search|check|validate)\\S*|media_generate_upload_link|search_tools|call_tool|call_operation|zernio_overview|zernio_open_app|auth_\\S*|authenticate|complete_authentication)\\s)\\S+\\s",
+      "motivo": "Esta herramienta de Zernio hace algo en tu nombre en TikTok: publica, programa, edita, despublica, reintenta o borra un post, contesta un comentario (es público) o un mensaje privado, cambia tu perfil o usa un servicio de pago. Revisa el borrador antes de aprobar."
+    },
+    {
+      "id": "tt-zernio-generica",
+      "tipo": "mcp",
+      "patron": "^mcp__(?:\\S*?[_-])?zernio(?:[_-]\\S*?)?__call_(?:tool|operation)\\s(?:(?![\\s\\S]*\"(?:name|tool|tool_name|operation_id)\"\\s*:\\s*\")|[\\s\\S]*\"(?:name|tool|tool_name|operation_id)\"\\s*:\\s*\"(?!(?![^\"]*(?:create|update|edit|delete|remove|unpublish|send|publish|reply|retry|cancel|activate|boost|pay|purchase))(?:[a-z]+_){0,3}(?:list|get|search|validate|check|show)[^\"]*\")[^\"]*\")",
+      "motivo": "La puerta genérica de Zernio (call_tool) va a ejecutar algo que puede publicar, mandar un mensaje o gastar en anuncios: con el nombre solo no se sabe. Mira qué operación lleva antes de aprobar."
+    },
+    {
+      "id": "tt-anuncios-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*?(?:tiktok|tt[-_]?ads)\\S*?__(?!(?:(?:get|list|search|read|fetch|query|report|describe)(?![a-z0-9_]*(?:create|update|delete|enable|disable|activate|pause|bind|authorize|budget|bid|publish|upload))[a-z0-9_]*|authenticate|complete_authentication)\\s)\\S+\\s",
+      "motivo": "Esta herramienta de un conector de TikTok (por ejemplo el de anuncios de TikTok for Business) crea, activa, pausa o cambia algo: campañas, presupuestos, pujas, audiencias o publicaciones. Promocionar gasta dinero real: confirma presupuesto, días y país antes de aprobar."
+    },
+    {
+      "id": "tt-mcp-tiktok",
+      "tipo": "mcp",
+      "patron": "^mcp__[\\s\\S]*?(?<![a-z0-9])(?:tiktok|tiktokshop|tiktok_shop|tiktok_ads|tt_ads)_(?!(?:(?:get|list|search|read|fetch|query|report)(?![a-z0-9])(?![a-z0-9_]*(?:create|publish|post|upload|send|repl|delete|remove|update|boost|promote|activate))|accounts|music_trending|publish_status|_authenticate|_complete_authentication)[a-z0-9_]*(?![a-z0-9_]))[a-z0-9_]",
+      "motivo": "Esta herramienta (de Composio, Higgsfield u otro servicio) prepara o hace una publicación en TikTok, conecta una cuenta, toca TikTok Shop o crea anuncios. Revisa qué acción y qué texto lleva antes de aprobar."
+    },
+    {
+      "id": "tt-api-por-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+\\s(?=[\\s\\S]*(?:open\\.tiktokapis\\.com\\/v2\\/post\\/publish\\/(?!creator_info|status)|business-api\\.tiktok\\.com\\/open_api|open-api\\.tiktok(?:global)?shop\\.com|zernio\\.com\\/api|api\\.zernio\\.com))(?![\\s\\S]*\"(?:method|http_method|verb)\"\\s*:\\s*\"GET\")",
+      "motivo": "Esta herramienta (por ejemplo un proxy de Composio) llama directo a la API de publicación, de anuncios o de TikTok Shop, o a la de Zernio, y no dice que sea solo lectura (GET): puede publicar, gastar o tocar tu tienda."
+    },
+    {
+      "id": "tt-api-publicar",
+      "tipo": "bash",
+      "patron": "open\\.tiktokapis\\.com\\/v2\\/post\\/publish\\/(?!creator_info\\/query|status\\/fetch)",
+      "motivo": "Esto sube o publica contenido en tu cuenta de TikTok con la API oficial. Si tu app no pasó la auditoría de TikTok, sale en privado."
+    },
+    {
+      "id": "tt-api-anuncios",
+      "tipo": "bash",
+      "patron": "business-api\\.tiktok\\.com\\/open_api\\/v\\d+(?:\\.\\d+)?\\/(?:campaign|adgroup|ad|smart_plus|gmv_max|spark_ad|tt_video|promote|budget)\\/[\\w\\/]*?(?:create|update|status|enable|authorize|bind)",
+      "motivo": "Esto crea, activa o cambia una campaña, un anuncio o un Spark Ad en TikTok, y eso gasta dinero. Revisa presupuesto, días y país."
+    },
+    {
+      "id": "tt-shop",
+      "tipo": "bash",
+      "patron": "open-api\\.tiktok(?:global)?shop\\.com\\/[\\w\\/]*?(?:products?|prices?|inventory|stocks?|orders?|fulfillment|returns?|cancellations?|promotions?|affiliate)",
+      "motivo": "Esto toca tu tienda de TikTok Shop: productos, precios, stock, pedidos, promociones o afiliados. Afecta cobros y la salud de tu cuenta de vendedor."
+    },
+    {
+      "id": "tt-zernio-rest",
+      "tipo": "bash",
+      "patron": "(?=[\\s\\S]*(?:zernio\\.com\\/api|api\\.zernio\\.com))(?=[\\s\\S]*(?:\\s-X\\s*['\"]?(?:POST|PUT|DELETE|PATCH)\\b|--request[\\s=]+['\"]?(?:POST|PUT|DELETE|PATCH)\\b|\\s-d\\b|\\s--data|\\s-F\\b|\\s--form|\\s--json\\b|method['\"]?\\s*[:=]\\s*['\"](?:POST|PUT|DELETE|PATCH)|\\.(?:post|put|delete|patch)\\(|[?&]method=(?:POST|PUT|DELETE|PATCH)\\b|method-override|\\s-T\\b|--upload-file))",
+      "motivo": "Esta llamada directa a la API de Zernio manda datos (POST, PUT, DELETE o un archivo): puede publicar, programar, borrar o contestar en tu nombre."
+    },
+    {
+      "id": "tt-script-con-efecto",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)[\\s\\S]*(?:open\\.tiktokapis\\.com\\/v2\\/post\\/publish\\/(?:video|content|inbox)|business-api\\.tiktok\\.com\\/open_api\\/v\\d[\\w.]*\\/(?:campaign|adgroup|ad)\\/(?:create|update)|open-api\\.tiktok(?:global)?shop\\.com)",
+      "motivo": "Estás escribiendo un script que publica en TikTok, crea anuncios o toca TikTok Shop. Revisa que pida tu confirmación antes de mandar algo."
+    },
+    {
+      "id": "vercel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])vercel(?![\\w.-])(?!\\s+(?:--version|-v|whoami|login|logout|help|--help|dev|ls|list|inspect|logs|link|pull|env)\\b)",
+      "motivo": "Desplegar en Vercel publica tu sitio en internet."
+    },
+    {
+      "id": "railway-up",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:railway|@railway\\/cli\\S*)\\s+(?:-\\S+\\s+)*(?:up|deploy|redeploy|down)\\b",
+      "motivo": "Desplegar en Railway publica tu servicio en internet y puede costar."
+    },
+    {
+      "id": "fly-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:fly|flyctl)\\s+(?:-\\S+\\s+)*(?:deploy|launch|destroy|scale|apps\\s+destroy|machines?\\s+run)\\b",
+      "motivo": "Desplegar en Fly publica tu app en internet y puede costar."
+    },
+    {
+      "id": "netlify-deploy",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])netlify\\s+(?:-\\S+\\s+)*deploy\\b",
+      "motivo": "Desplegar en Netlify publica tu sitio en internet."
+    },
+    {
+      "id": "gh-release",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])gh\\s+(?:-\\S+\\s+)*release\\s+(?:create|upload|edit|delete)\\b",
+      "motivo": "Una release de GitHub se publica para todo el que siga el repo."
+    },
+    {
+      "id": "npm-publish",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:npm|pnpm|yarn(?:\\s+npm)?|bun)\\s+(?:-\\S+\\s+)*publish\\b",
+      "motivo": "Publicar un paquete en npm es público y no se puede despublicar del todo."
+    },
+    {
+      "id": "docker-push",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:docker|podman)\\s+(?:-\\S+\\s+)*(?:(?:image\\s+)?push\\b|(?:buildx\\s+)?build\\b[^;&|\\n]*\\s--push\\b|compose\\s+(?:-\\S+\\s+)*push\\b)",
+      "motivo": "Subir una imagen a un registro la publica (y a veces es pública)."
+    },
+    {
+      "id": "tunel",
+      "tipo": "bash",
+      "patron": "(?<![\\w./@-])(?:ngrok|cloudflared|localtunnel|lt\\s+--port)\\b",
+      "motivo": "Un túnel abre tu computadora a internet."
+    },
+    {
+      "id": "mcp-efecto",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S+__(?!(?:get|list|search|read|show|fetch|describe|count|query|validate|preview|estimate)_)\\S*?(?:(?<=__)|_)(?:posts_create|publish|send|reply|forward|messages_send|create_campaign|create_ad|activate|boost|cross_post|order|purchase|pay|charge|transfer|submit|enviar|publicar|pagar|comprar)(?=[_\\s])",
+      "motivo": "Esta herramienta publica, manda o reenvía un mensaje, crea o activa una campaña o un anuncio (gasta dinero), paga, hace un pedido o envía algo en tu nombre."
+    }
+  ],
+  "negar_siempre": [
+    {
+      "id": "tt-cookie-sesion",
+      "tipo": "bash",
+      "patron": "(?:\\b(?:sid_tt|sid_guard|sid_ucp_v1|msToken|tt_chain_token|ttwid|tt_csrf_token|s_v_web_id)\\b\\s*[\"']?\\s*[=:]|^(?=[\\s\\S]*tiktok)[\\s\\S]*\\bsessionid(?:_ss)?\\b\\s*[\"']?\\s*[=:])",
+      "motivo": "Usar la cookie de sesión de TikTok es entrar a tu cuenta como si fueras tú, fuera de la API. Va contra sus Términos (secciones 3.2 y 3.4) y te pueden cerrar la cuenta. Usa el export de TikTok Studio, Zernio o la API oficial."
+    },
+    {
+      "id": "tt-cookie-archivo",
+      "tipo": "escritura",
+      "patron": "(?:\\b(?:sid_tt|sid_guard|sid_ucp_v1|msToken|tt_chain_token|ttwid|tt_csrf_token|s_v_web_id)\\b\\s*[\"']?\\s*[=:]\\s*[\"']?[A-Za-z0-9%._-]{8,}|^(?=[\\s\\S]*tiktok)[\\s\\S]*\\bsessionid(?:_ss)?\\b\\s*[\"']?\\s*[=:]\\s*[\"']?[A-Za-z0-9%._-]{8,})",
+      "motivo": "No guardes cookies de sesión de TikTok en ningún archivo, tampoco en notas: con ellas cualquiera entra a tu cuenta."
+    },
+    {
+      "id": "tt-scraping-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|yt-dlp|youtube-dl|gallery-dl|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:(?:(?:www|m|vm|vt|us|t)\\.)?tiktok\\.com(?![\\w.-])(?!(?:\\/|%2F)(?:legal|community-guidelines|transparency|safety)\\b(?![^\\s\"'<>]*?(?:\\.|%(?:25)?2e){2}))|(?:[\\w-]+\\.)*tiktokv\\.com|(?:[\\w-]+\\.)*tiktokcdn))",
+      "motivo": "Automatizar un navegador, bajar videos con un descargador o usar curl con cookies sobre TikTok va contra la sección 3.4 de sus Términos. Usa el export de TikTok Studio, Zernio o la API oficial con tu llave."
+    },
+    {
+      "id": "tt-bajar-paginas-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*?(?:(?<![\\w./@-])(?:curl|wget|httpie|xh|https?|aria2c)(?=\\s)|(?<![\\w./@-])(?:python[\\d.]*|pypy[\\d.]*|node|bun|bunx|deno|ruby|perl|php|sh|bash|zsh|dash|ksh|fish|tsx|ts-node|npx|uvx?|pipx\\s+run|go\\s+run|java|Rscript|osascript)(?=\\s)|(?:^|[;&|(`]|\\$\\()\\s*(?:\\w+=\\S*\\s+)*(?:\\.{1,2}|~)?\\/[\\w./-]+(?=\\s)|fetch\\(|requests\\.(?:get|post|head|put|request|Session)\\b|urllib|httpx|axios|https?\\.(?:get|request)\\(|got\\(|undici|node-fetch))[\\s\\S]*?(?:(?<![\\w.-])|(?<=%2F))(?:(?:(?:www|m|vm|vt|us|t)\\.)?tiktok\\.com(?![\\w.-])(?!(?:\\/|%2F)(?:legal|community-guidelines|transparency|safety)\\b(?![^\\s\"'<>]*?(?:\\.|%(?:25)?2e){2}))|(?:[\\w-]+\\.)*tiktokv\\.com|(?:[\\w-]+\\.)*tiktokcdn|(?:www-|m-)?tiktok-com\\.translate\\.goog)",
+      "motivo": "Bajar páginas de TikTok (perfiles, videos, búsquedas) con curl, wget, aria2c o un intérprete (node -e, python -c, requests, fetch, axios) es scraping. Tus datos entran por el export de TikTok Studio, por Zernio o por la API oficial. Las Normas y los Términos sí se pueden leer."
+    },
+    {
+      "id": "tt-bajar-paginas-web",
+      "tipo": "web",
+      "patron": "(?:(?<![\\w.-])|(?<=%2F))(?:(?:(?:www|m|vm|vt|us|t)\\.)?tiktok\\.com(?![\\w.-])(?!(?:\\/|%2F)(?:legal|community-guidelines|transparency|safety)\\b(?![^\\s\"'<>]*?(?:\\.|%(?:25)?2e){2}))|(?:[\\w-]+\\.)*tiktokv\\.com|(?:[\\w-]+\\.)*tiktokcdn|(?:www-|m-)?tiktok-com\\.translate\\.goog)",
+      "motivo": "Bajar perfiles o videos de tiktok.com con WebFetch es scraping, también a través de un proxy de lectura, un archivo web o un traductor (r.jina.ai, archive.org, translate). Las Normas (community-guidelines), los Términos (legal) y los sitios de ayuda, newsroom, ads y developers sí se pueden leer."
+    },
+    {
+      "id": "tt-scraper-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__(?=[\\s\\S]*(?:scrap|crawl|apify|playwright|puppeteer|browser|chrome|selenium|firecrawl|clockworks))(?=[\\s\\S]*(?:(?:(?:(?:www|m|vm|vt|us|t)\\.)?tiktok\\.com(?![\\w.-])(?!(?:\\/|%2F)(?:legal|community-guidelines|transparency|safety)\\b(?![^\\s\"'<>]*?(?:\\.|%(?:25)?2e){2}))|(?:[\\w-]+\\.)*tiktokv\\.com|(?:[\\w-]+\\.)*tiktokcdn)|(?<![a-z0-9])tiktok(?![a-z0-9])))",
+      "motivo": "Un scraper, un crawler o un navegador automático sobre TikTok va contra sus Términos, aunque sea un actor de Apify o no lleve una URL."
+    },
+    {
+      "id": "tt-scraping-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:fetch\\(|requests\\.(?:get|post|head|put|request|Session)\\b|urllib|httpx|axios|https?\\.(?:get|request)\\(|got\\(|undici|node-fetch))(?=[\\s\\S]*?(?:(?<![\\w.-])|(?<=%2F))(?:(?:(?:www|m|vm|vt|us|t)\\.)?tiktok\\.com(?![\\w.-])(?!(?:\\/|%2F)(?:legal|community-guidelines|transparency|safety)\\b(?![^\\s\"'<>]*?(?:\\.|%(?:25)?2e){2}))|(?:[\\w-]+\\.)*tiktokv\\.com|(?:[\\w-]+\\.)*tiktokcdn|(?:www-|m-)?tiktok-com\\.translate\\.goog))",
+      "motivo": "No escribas código que pida páginas de tiktok.com (fetch, requests, urllib, httpx, axios): es scraping aunque lo corras después. Tus datos entran por el export de TikTok Studio, por Zernio o por la API oficial."
+    },
+    {
+      "id": "tt-ejecutor-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*?(?:workbench|exec|fetch|proxy|bash|shell|sandbox|run_code|code_interpreter)\\S*\\s[\\s\\S]*?(?:(?<![\\w.-])|(?<=%2F))(?:(?:(?:www|m|vm|vt|us|t)\\.)?tiktok\\.com(?![\\w.-])(?!(?:\\/|%2F)(?:legal|community-guidelines|transparency|safety)\\b(?![^\\s\"'<>]*?(?:\\.|%(?:25)?2e){2}))|(?:[\\w-]+\\.)*tiktokv\\.com|(?:[\\w-]+\\.)*tiktokcdn|(?:www-|m-)?tiktok-com\\.translate\\.goog)",
+      "motivo": "Esta herramienta corre código o hace de proxy (workbench, exec, fetch, proxy) y lleva una URL de tiktok.com: es scraping desde otra computadora. Usa el export de TikTok Studio, Zernio o la API oficial."
+    },
+    {
+      "id": "tt-libs-no-oficiales",
+      "tipo": "bash",
+      "patron": "(?:pip3?|pipx|uv|npm|npx|pnpm|yarn|bun)\\b[^\\n;&|]*(?:\\bTikTokApi\\b|tiktok-scraper|tiktok-api-dl|@tobyg74\\/tiktok-api-dl|tiktok-private-api|tiktok-signature|tiktok-live-connector|tiktok-uploader)",
+      "motivo": "Estas librerías usan la API interna de TikTok o firman peticiones haciéndose pasar por la app. Va contra los Términos para Desarrolladores y puede costarte la cuenta."
+    },
+    {
+      "id": "tt-libs-no-oficiales-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)[\\s\\S]*(?:from\\s+TikTokApi\\s+import|import\\s+TikTokApi|require\\(['\"]tiktok-scraper|['\"]@tobyg74\\/tiktok-api-dl['\"]|tiktok-signature|tiktok-uploader|X-Bogus|_signature=)",
+      "motivo": "No escribas código que use la API privada de TikTok ni que firme peticiones como la app."
+    },
+    {
+      "id": "tt-interaccion-falsa",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?<![\\w./@-])(?:curl|wget|httpie|xh|pip3?|pipx|uv|npm|npx|pnpm|yarn|bun|python3?|node|deno|git\\s+clone)\\b)(?=[\\s\\S]*(?:smm[-_ ]?panel|buy[-_ ]?(?:tiktok[-_ ]?)?(?:followers|likes|views)|comprar[-_ ](?:seguidores|likes|vistas)|(?:follow|like|comment)[-_ ]?bot\\b|mass[-_ ]?(?:follow|unfollow|dm|comment|like)))",
+      "motivo": "Comprar seguidores, likes o vistas, o seguir y comentar en masa con bots, va contra las Normas de TikTok y contra la regla de la FTC sobre indicadores falsos."
+    },
+    {
+      "id": "tt-masa-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*__\\S*(?:auto_?follow|mass_?follow|bulk_?follow|follow_users?|unfollow|auto_?like|mass_?like|bulk_?like|auto_?comment|mass_?comment|bulk_?comment|mass_?dm|bulk_?dm|bulk_?message)\\S*\\s",
+      "motivo": "Seguir, dejar de seguir, dar like, comentar o mandar mensajes en masa de forma automática va contra las Normas de TikTok. Aquí cada respuesta se escribe y se aprueba."
+    },
+    {
+      "id": "tt-llave-en-archivo",
+      "tipo": "escritura",
+      "patron": "(?:access_token|refresh_token|client_secret|client_key|app_secret)[\"']?\\s*[:=]\\s*[\"']?(?!process\\.env|import\\.meta|os\\.environ|\\$\\{|\\$[A-Z_])(?:act\\.|rft\\.)?[A-Za-z0-9._\\-]{24,}",
+      "motivo": "No escribas tokens ni secretos de TikTok en archivos. Se leen solo de la variable de entorno (process.env)."
+    },
+    {
+      "id": "scraping-bash",
+      "tipo": "bash",
+      "patron": "^(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver|--headless|headless_?(?:shell|chrome)|(?:curl|wget|http|httpie)\\b[^\\n]*?(?:\\s-b\\s|\\s--cookie|--load-cookies|\\bcookie:|\\bcookies?\\.txt)))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "Automatizar un navegador (Playwright, Puppeteer, Selenium, Chrome --headless) o usar curl con tus cookies sobre Instagram, YouTube, LinkedIn o Google Maps va contra sus Términos de Servicio y puede costarte la cuenta. Los datos entran por lo que tú pegas o exportas, por la API oficial con tu propia llave, o por un conector MCP que tú conectaste."
+    },
+    {
+      "id": "scraping-mcp",
+      "tipo": "mcp",
+      "patron": "^mcp__\\S*(?:playwright|puppeteer|browser|chrome|selenium|scrap|crawl|firecrawl|apify)\\S*\\s[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl)",
+      "motivo": "Abrir Instagram, YouTube, LinkedIn o Google Maps con un navegador automático o un scraper va contra sus Términos de Servicio y puede costarte la cuenta. Usa lo que tú exportas, la API oficial con tu llave, o un conector oficial."
+    },
+    {
+      "id": "scraping-codigo",
+      "tipo": "escritura",
+      "patron": "^(?![^\\n]*\\.(?:md|markdown|txt)\\n)(?=[\\s\\S]*(?:playwright|puppeteer|selenium|webdriver|chromedp|pyppeteer|undetected[_-]chromedriver))(?=[\\s\\S]*(?:instagram\\.com|instagr\\.am|youtube\\.com|youtu\\.be|linkedin\\.com|lnkd\\.in|maps\\.google\\.|google\\.[a-z.]+\\/maps|maps\\.app\\.goo\\.gl))",
+      "motivo": "No escribas código que automatice un navegador sobre Instagram, YouTube, LinkedIn o Google Maps: va contra sus Términos de Servicio. Usa exportaciones, la API oficial con la llave de la persona, o un conector MCP oficial."
+    }
+  ]
+}

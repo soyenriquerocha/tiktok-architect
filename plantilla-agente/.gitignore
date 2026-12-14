@@ -1,0 +1,12 @@
+# Llaves: nunca a git
+.env
+.env.*
+!.env.example
+# Copias que deja el instalador antes de pisar un archivo
+.respaldo/
+# Comentarios, DMs y otros datos de terceras personas: se quedan en tu computadora
+trabajo/**/privado/
+# Sistema
+.DS_Store
+Thumbs.db
+node_modules/

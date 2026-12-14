@@ -1,0 +1,16 @@
+{
+  "name": "tiktok-architect",
+  "description": "TikTok Architect: el plugin de Claude Code que te entrevista y arma tu agente de TikTok en tu proyecto. Serie Architect de tododeia. / Claude Code plugin that interviews you and builds your TikTok agent in your project.",
+  "owner": {
+    "name": "Enrique Rocha",
+    "url": "https://www.tododeia.com"
+  },
+  "plugins": [
+    {
+      "name": "tiktok-architect",
+      "source": "./",
+      "description": "ES: Tu agente de TikTok en tu proyecto: temas, lote semanal, aperturas, libretos, palabra clave, comentarios y la lectura de tus números con tu voz, todo con tu «sí». EN: Builds your TikTok agent in your project: topics, a weekly batch, hooks, scripts, search keywords, replies and a read of your numbers in your voice, nothing goes out without your yes.",
+      "category": "productivity"
+    }
+  ]
+}

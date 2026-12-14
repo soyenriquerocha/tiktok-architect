@@ -1,0 +1,16 @@
+{
+  "tipo_cuenta": "creador",
+  "pais": "MX",
+  "ia_realista": false,
+  "etiqueta_ia": null,
+  "pago_o_regalo": true,
+  "interruptor_comercial": true,
+  "privacidad": "publico",
+  "industria": "ninguna",
+  "musica": "cml",
+  "material_ajeno": false,
+  "aporte_propio": "",
+  "testimonios": "ninguno",
+  "dirigido_a_menores": false,
+  "trailer": false
+}

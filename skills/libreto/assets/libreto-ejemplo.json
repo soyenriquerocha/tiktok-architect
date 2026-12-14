@@ -1,0 +1,12 @@
+{
+  "objetivo": 30,
+  "tramos": [
+    { "tipo": "apertura", "dice": "Este pastel de boda se hundió. Te digo por qué.", "pantalla": "Corte del pastel hundido · texto: ¿Por qué se hunde un pastel de boda?", "cambios": 0 },
+    { "tipo": "resultado", "dice": "Fue el relleno: lo puse tibio y el piso de abajo cedió.", "pantalla": "Acercamiento al piso de abajo · texto: relleno tibio = piso aplastado", "cambios": 1 },
+    { "tipo": "prueba", "dice": "Mira el corte: el bizcocho de abajo está aplastado y húmedo, el de arriba no.", "pantalla": "Dedo señalando las dos capas, luego toma cenital", "cambios": 1 },
+    { "tipo": "paso", "dice": "Ahora dejo enfriar el relleno dos horas antes de armar cada piso.", "pantalla": "Termómetro en el relleno · texto: 2 horas", "cambios": 1 },
+    { "tipo": "paso", "dice": "Y entre piso y piso meto popotes de soporte, cortados a la altura exacta.", "pantalla": "Manos cortando popotes, luego clavándolos en el bizcocho", "cambios": 1 },
+    { "tipo": "prueba", "dice": "Este es el mismo pastel una semana después, armado así, entero en la entrega.", "pantalla": "Pastel completo en el salón · texto: entero", "cambios": 1 },
+    { "tipo": "cierre", "dice": "Guárdalo para tu próximo pastel de pisos.", "pantalla": "Texto: guárdalo", "cambios": 0 }
+  ]
+}

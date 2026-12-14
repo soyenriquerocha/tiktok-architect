@@ -1,0 +1,13 @@
+{
+  "description": "Guardia de TikTok Architect (serie Architect): las llaves no son para Claude (no se leen, no se buscan, no se imprimen); publicar, programar, contestar, mandar mensajes, promocionar o tocar TikTok Shop pide tu aprobación; y el scraping de TikTok (navegador automático, descargadores, cookies de sesión, bajar páginas de tiktok.com, también con WebFetch) se niega siempre. Las reglas del dominio viven en scripts/guardia-reglas.json.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Grep|Glob|Write|Edit|MultiEdit|NotebookEdit|WebFetch|mcp__.*",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/guardia.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}

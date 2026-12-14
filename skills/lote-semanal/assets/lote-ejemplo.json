@@ -1,0 +1,25 @@
+{
+  "semana": "2026-12-14",
+  "videos_semana": 3,
+  "horas_semana": 5,
+  "dia_grabacion": "mie",
+  "pilares": ["pasteles por encargo", "precios", "detrás del horno"],
+  "historial": [
+    { "titulo": "Cuánto cobro por un pastel de dos pisos", "vistas": 1900, "fecha": "2026-11-24", "formato": "a-camara", "pilar": "precios" },
+    { "titulo": "El betún que no se derrite en mayo", "vistas": 610, "fecha": "2026-11-26", "formato": "tutorial", "pilar": "pasteles por encargo" },
+    { "titulo": "Un día de entregas en sábado", "vistas": 480, "fecha": "2026-11-28", "formato": "vlog", "pilar": "detrás del horno" },
+    { "titulo": "Por qué no hago pasteles el mismo día", "vistas": 1500, "fecha": "2026-12-01", "formato": "a-camara", "pilar": "precios" },
+    { "titulo": "Relleno de cajeta paso a paso", "vistas": 700, "fecha": "2026-12-03", "formato": "voz-en-off", "pilar": "pasteles por encargo" },
+    { "titulo": "Mi horno de 20 años", "vistas": 520, "fecha": "2026-12-05", "formato": "tomas-de-apoyo", "pilar": "detrás del horno" }
+  ],
+  "tanda": [
+    { "idea": "Lo que incluye el precio de un pastel de boda", "pilar": "precios", "formato": "lista-rapida", "tipo": "variacion", "de": "Cuánto cobro por un pastel de dos pisos", "dia": "vie" },
+    { "idea": "Cómo transporto un pastel de tres pisos sin que se caiga", "pilar": "pasteles por encargo", "formato": "tutorial", "tipo": "nueva", "dia": "sab" },
+    { "idea": "La hora a la que de verdad empiezo a hornear", "pilar": "detrás del horno", "formato": "vlog", "tipo": "nueva", "dia": "dom" },
+    { "idea": "Por qué cobro anticipo antes de comprar insumos", "pilar": "precios", "formato": "a-camara", "tipo": "variacion", "de": "Por qué no hago pasteles el mismo día" },
+    { "idea": "Tres leches sin horno para quien empieza a vender", "pilar": "pasteles por encargo", "formato": "voz-en-off", "tipo": "nueva" },
+    { "idea": "El pedido más raro que me han hecho este año", "pilar": "detrás del horno", "formato": "caso", "tipo": "nueva" },
+    { "idea": "Cuánto cobrar por un pastel infantil temático", "pilar": "precios", "formato": "pov", "tipo": "variacion", "de": "Cuánto cobro por un pastel de dos pisos" },
+    { "idea": "Errores que arruinan el betún de mantequilla en verano", "pilar": "pasteles por encargo", "formato": "lista-rapida", "tipo": "nueva" }
+  ]
+}
